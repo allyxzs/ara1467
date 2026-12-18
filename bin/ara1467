@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+BIN="$DIR/target/release/ara1467"
+if [ ! -x "$BIN" ]; then (cd "$DIR" && cargo build --release >/dev/null); fi
+exec "$BIN" "$@"
